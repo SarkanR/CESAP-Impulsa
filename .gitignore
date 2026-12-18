@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+__pycache__/
+*.py[cod]
+.env
+.env.*
+appsettings.Local.json
