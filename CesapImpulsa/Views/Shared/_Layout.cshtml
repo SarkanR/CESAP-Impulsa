@@ -1,0 +1,78 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var alumno = User.IsInRole("Alumno");
+    var administrador = User.IsInRole("Administrador");
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var rol = administrador ? "Administrador" : alumno ? "Alumno" : "Visitante";
+    var csrf = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="@csrf" />
+    <title>@ViewData["Title"] - CESAP Impulsa</title>
+    <link rel="stylesheet" href="~/lib/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-rol="@rol">
+    <header class="barra-principal">
+        <nav class="navbar navbar-expand-lg navbar-dark container">
+            <a class="navbar-brand marca" asp-controller="Inicio" asp-action="Index">
+                <span>CESAP<span class="marca-punto">.</span></span><strong>Impulsa</strong>
+            </a>
+            @if (autenticado)
+            {
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <div class="navbar-nav ms-lg-4 gap-lg-1">
+                        @if (alumno)
+                        {
+                            <a class="nav-link" asp-controller="Catalogo" asp-action="Index">Talleres</a>
+                            <a class="nav-link" asp-controller="MisReservas" asp-action="Index">Mi ruta</a>
+                            <a class="nav-link" asp-controller="Carrito" asp-action="Index">Carrito <span class="contador" id="carrito-contador">0</span></a>
+                        }
+                        @if (administrador)
+                        {
+                            <a class="nav-link" asp-controller="Administracion" asp-action="Talleres">Talleres</a>
+                            <a class="nav-link" asp-controller="Administracion" asp-action="Areas">Áreas</a>
+                            <a class="nav-link" asp-controller="Reportes" asp-action="Index">Reservas y reportes</a>
+                            <a class="nav-link" asp-controller="Conexion" asp-action="Index">Conexión</a>
+                        }
+                    </div>
+                    <div class="ms-lg-auto d-flex align-items-center gap-3 usuario-nav">
+                        <div><strong>@User.Identity?.Name</strong><small>@rol</small></div>
+                        <form asp-controller="Cuenta" asp-action="Salir" method="post">
+                            <button type="submit" class="btn btn-outline-light btn-sm">Salir</button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <span class="marca-institucion">Consorcio CESAP San Marcos</span>
+            }
+        </nav>
+    </header>
+    <main class="container contenido">
+        <div id="app-mensaje" class="alert d-none" role="status" aria-live="polite"></div>
+        @RenderBody()
+    </main>
+    <footer class="pie">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>Consorcio CESAP San Marcos</span>
+            <span>CESAP Impulsa · Proyecto académico</span>
+        </div>
+    </footer>
+    <script src="~/lib/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    @if (autenticado)
+    {
+        <script src="~/lib/signalr.min.js" asp-append-version="true"></script>
+    }
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
