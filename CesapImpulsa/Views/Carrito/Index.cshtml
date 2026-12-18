@@ -1,0 +1,39 @@
+@model CarritoViewModel
+@{
+    ViewData["Title"] = "Mi carrito";
+}
+<div class="cabecera-pagina">
+    <div>
+        <p class="etiqueta-superior">RESERVA</p>
+        <h1>Mi carrito</h1>
+        <p>Revisa tus talleres antes de confirmar la inscripción.</p>
+    </div>
+    <a asp-controller="Catalogo" asp-action="Index" class="btn btn-outline-primary">Buscar más talleres</a>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <section id="carrito-lista" class="d-grid gap-3">
+            @foreach (var taller in Model.Talleres)
+            {
+                <partial name="_FilaCarrito" model="taller" />
+            }
+        </section>
+        <div id="carrito-vacio" class="panel text-secondary @(Model.Cantidad > 0 ? "d-none" : "")">Tu carrito está vacío. Selecciona un taller del catálogo.</div>
+    </div>
+    <div class="col-lg-4">
+        <aside class="panel resumen-carrito">
+            <h2 class="subtitulo">Resumen</h2>
+            <div class="resumen-renglon"><span>Talleres seleccionados</span><strong id="resumen-cantidad">@Model.Cantidad</strong></div>
+            <div class="resumen-renglon total"><span>Importe</span><strong id="resumen-total">S/ @Model.Total.ToString("N2")</strong></div>
+            <p class="detalle-pago">Modalidad de pago: demostración, sin cargo.</p>
+            <p class="text-secondary small">El sistema verifica el aforo y los horarios al confirmar la reserva.</p>
+            <button class="btn btn-primary w-100 btn-lg" id="confirmar-carrito" disabled="@(!Model.PuedeConfirmar)">Confirmar reserva</button>
+        </aside>
+    </div>
+</div>
+<template id="plantilla-carrito">
+    <partial name="_FilaCarrito" model="new Taller { InicioUtc = DateTime.UtcNow }" />
+</template>
+@section Scripts {
+    <script src="~/js/carrito.js" asp-append-version="true"></script>
+}

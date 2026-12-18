@@ -1,0 +1,13 @@
+@model Taller
+<article class="panel fila-carrito" data-item-id="@Model.Id">
+    <div class="flex-grow-1">
+        <span class="area-etiqueta">@Model.Area</span>
+        <h2 class="subtitulo mt-2 titulo-carrito">@Model.Titulo</h2>
+        <p class="text-secondary small fecha-carrito mb-1">@Model.InicioLima.ToString("dd MMM yyyy, HH:mm") h · @Model.DuracionMin min</p>
+        <span class="text-danger small disponibilidad-carrito @(!Model.PuedeReservar ? "" : "d-none")">Sin disponibilidad. Retira este taller.</span>
+    </div>
+    <div class="text-end">
+        <strong class="precio-carrito">S/ @Model.Precio.ToString("N2")</strong>
+        <button type="button" class="btn btn-sm btn-outline-danger d-block mt-2 ms-auto quitar-taller" data-id="@Model.Id">Quitar</button>
+    </div>
+</article>
