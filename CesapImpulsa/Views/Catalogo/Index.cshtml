@@ -1,0 +1,56 @@
+@model CatalogoViewModel
+@{
+    ViewData["Title"] = "Microtalleres";
+}
+<section class="encabezado-catalogo">
+    <div>
+        <p class="etiqueta-superior mb-2">PRÁCTICA PROFESIONAL</p>
+        <h1>Elige tu próximo microtaller</h1>
+        <p class="mb-0">Sesiones guiadas por áreas académicas. Reserva tu cupo y arma tu propia ruta.</p>
+    </div>
+    <div class="resumen-hero">
+        <span class="estado-conexion" id="estado-cupos" aria-live="polite"><i></i> Consultando cupos</span>
+        <div class="d-flex gap-4 mt-3">
+            <div><strong id="total-talleres">@Model.Talleres.Count</strong><small>Talleres</small></div>
+            <div><strong>@Model.Areas.Count</strong><small>Áreas</small></div>
+        </div>
+    </div>
+</section>
+<form class="filtros panel" id="filtros-catalogo" method="get">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label for="buscar" class="form-label">Buscar taller</label>
+            <input class="form-control" id="buscar" name="buscar" maxlength="120" value="@Model.Buscar" placeholder="Tema o especialista" />
+        </div>
+        <div class="col-md-5">
+            <label for="areaId" class="form-label">Área académica</label>
+            <select class="form-select" id="areaId" name="areaId">
+                <option value="">Todas las áreas</option>
+                @foreach (var area in Model.Areas)
+                {
+                    <option value="@area.Id" selected="@(Model.AreaId == area.Id)">@area.Nombre</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+        </div>
+    </div>
+</form>
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <h2 class="subtitulo mb-0">Próximas sesiones</h2>
+    <a class="link-principal" asp-controller="Carrito" asp-action="Index">Ver mi carrito →</a>
+</div>
+<div id="catalogo-lista" class="taller-grid">
+    @foreach (var taller in Model.Talleres)
+    {
+        <partial name="_TallerCard" model="taller" />
+    }
+</div>
+<p id="catalogo-vacio" class="panel text-secondary @(Model.Talleres.Count > 0 ? "d-none" : "")">No se encontraron talleres con estos filtros.</p>
+<template id="plantilla-taller">
+    <partial name="_TallerCard" model="new Taller { InicioUtc = DateTime.UtcNow }" />
+</template>
+@section Scripts {
+    <script src="~/js/catalogo.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,18 @@
+@model Taller
+<article class="taller-card" data-taller-id="@Model.Id">
+    <div class="taller-cabecera">
+        <span class="area-etiqueta">@Model.Area</span>
+        <span class="cupo-etiqueta @(Model.CupoDisponible <= 2 ? "cupo-bajo" : "")">@(Model.CupoDisponible == 0 ? "Agotado" : $"{Model.CupoDisponible} cupos")</span>
+    </div>
+    <h3 class="taller-titulo">@Model.Titulo</h3>
+    <p class="taller-descripcion">@Model.Descripcion</p>
+    <p class="taller-especialista">@Model.Especialista</p>
+    <div class="taller-datos">
+        <span class="taller-fecha">@Model.InicioLima.ToString("dd MMM, HH:mm") h</span>
+        <span class="taller-duracion">@Model.DuracionMin min</span>
+    </div>
+    <div class="taller-pie">
+        <strong class="taller-precio">S/ @Model.Precio.ToString("N2")</strong>
+        <button type="button" class="btn btn-primary agregar-taller" data-id="@Model.Id" disabled="@(!Model.PuedeReservar)">Agregar</button>
+    </div>
+</article>
