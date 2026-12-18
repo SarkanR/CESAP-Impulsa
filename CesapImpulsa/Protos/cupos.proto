@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option csharp_namespace = "CesapImpulsa.Grpc";
+package cesap.impulsa;
+
+service CuposTaller {
+  rpc ConsultarCupos (ConsultaCupos) returns (RespuestaCupos);
+}
+
+message ConsultaCupos {
+  int32 taller_id = 1;
+}
+
+message RespuestaCupos {
+  int32 taller_id = 1;
+  string titulo = 2;
+  int32 cupo_total = 3;
+  int32 cupo_disponible = 4;
+}
