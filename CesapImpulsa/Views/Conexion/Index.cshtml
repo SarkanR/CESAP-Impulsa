@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Conexión a datos";
+}
+<div class="cabecera-pagina">
+    <div><p class="etiqueta-superior">ADMINISTRACIÓN</p><h1>Conexión a datos</h1><p>Estado de la conexión configurada para el catálogo.</p></div>
+</div>
+<section class="panel panel-estrecho">
+    @if (ViewBag.Exito == true)
+    {
+        <div class="alert alert-success" id="estado-sql">Conexión exitosa a @ViewBag.BaseDatos</div>
+        <div class="metrica-individual"><span>Talleres registrados</span><strong>@ViewBag.Total</strong></div>
+    }
+    else
+    {
+        <div class="alert alert-danger">No se pudo conectar a CesapDB. Revisa la cadena de conexión y el servicio SQL Server.</div>
+    }
+    <a class="btn btn-outline-primary mt-3" asp-controller="Administracion" asp-action="Talleres">Volver a talleres</a>
+</section>
