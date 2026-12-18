@@ -1,0 +1,63 @@
+@model List<Reserva>
+@{
+    ViewData["Title"] = "Mi ruta";
+    var asistencias = Model.SelectMany(orden => orden.Detalles).Count(detalle => detalle.Asistencia);
+    var activos = Model.SelectMany(orden => orden.Detalles).Count(detalle => detalle.Activa && !detalle.Asistencia && detalle.InicioUtc > DateTime.UtcNow);
+}
+<div class="cabecera-pagina">
+    <div>
+        <p class="etiqueta-superior">MI APRENDIZAJE</p>
+        <h1>Mi ruta de práctica</h1>
+        <p>Consulta tus reservas, tus próximos talleres y la asistencia registrada.</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-controller="Catalogo" asp-action="Index">Ver talleres</a>
+</div>
+@if (ViewBag.OrdenConfirmada is Reserva confirmada)
+{
+    <div class="alert alert-success" id="confirmacion-reserva">
+        <strong>Reserva @confirmada.Codigo confirmada.</strong>
+        Cupos asignados para @confirmada.Detalles.Count taller(es). Importe de demostración S/ @confirmada.Total.ToString("N2").
+    </div>
+}
+<div class="metricas mb-4">
+    <div><span>Próximos talleres</span><strong>@activos</strong></div>
+    <div><span>Prácticas realizadas</span><strong>@asistencias</strong></div>
+    <div><span>Órdenes registradas</span><strong>@Model.Count</strong></div>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="panel text-secondary">Aún no tienes reservas.</div>
+}
+<div class="d-grid gap-3">
+    @foreach (var orden in Model)
+    {
+        <article class="panel orden" data-orden-id="@orden.OrdenId">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 orden-cabecera">
+                <div>
+                    <h2 class="subtitulo mb-1">@orden.Codigo</h2>
+                    <p class="text-secondary small mb-0">Registrada el @orden.FechaLima.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="estado @(orden.Estado == "Confirmada" ? "estado-ok" : "estado-cancelado")">@orden.Estado</span>
+                    <strong>S/ @orden.Total.ToString("N2")</strong>
+                </div>
+            </div>
+            @foreach (var detalle in orden.Detalles)
+            {
+                <div class="orden-detalle">
+                    <div><strong>@detalle.Titulo</strong><small>@detalle.Area · @detalle.InicioLima.ToString("dd MMM yyyy, HH:mm") h</small></div>
+                    <span class="estado @(detalle.Asistencia ? "estado-ok" : "estado-neutro")">@(detalle.Asistencia ? "Asistencia registrada" : detalle.Activa ? "Cupo reservado" : "Cancelado")</span>
+                </div>
+            }
+            @if (orden.PuedeCancelar)
+            {
+                <div class="mt-3 text-end">
+                    <button type="button" class="btn btn-outline-danger btn-sm cancelar-orden" data-id="@orden.OrdenId">Cancelar esta orden</button>
+                </div>
+            }
+        </article>
+    }
+</div>
+@section Scripts {
+    <script src="~/js/reservas.js" asp-append-version="true"></script>
+}
