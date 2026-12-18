@@ -1,0 +1,33 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+<section class="entrada">
+    <div class="entrada-intro">
+        <div class="entrada-kicker">FORMACIÓN PRÁCTICA</div>
+        <h1>Tu próximo<br />taller empieza aquí.</h1>
+        <p>Reserva microtalleres, organiza tu agenda y consulta tu trayectoria de práctica profesional.</p>
+        <div class="entrada-linea"></div>
+        <div class="entrada-areas">Educación · Psicología · Derecho · Empresarial · Salud</div>
+    </div>
+    <div class="entrada-formulario">
+        <h2>Iniciar sesión</h2>
+        <p class="text-secondary mb-4">Ingresa a tu cuenta de CESAP Impulsa.</p>
+        <form asp-action="Login" method="post">
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label">Correo electrónico</label>
+                <input asp-for="Correo" class="form-control form-control-lg" type="email" autocomplete="username" placeholder="correo@ejemplo.com" required />
+                <span asp-validation-for="Correo" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Clave" class="form-label">Contraseña</label>
+                <input asp-for="Clave" class="form-control form-control-lg" autocomplete="current-password" required />
+                <span asp-validation-for="Clave" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Ingresar</button>
+            <p class="text-secondary small mb-0 mt-4">Entorno de demostración con acceso por perfiles.</p>
+        </form>
+    </div>
+</section>
