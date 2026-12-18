@@ -1,0 +1,20 @@
+digraph Datos {
+  graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.35, ranksep=0.5]
+  node [shape=record, style=filled, fillcolor="#F5F9F7", color="#087F72", fontname="Arial", fontsize=10, fontcolor="#142B3D"]
+  edge [arrowhead=none, color="#52767A", fontname="Arial", fontsize=9, labelfontcolor="#142B3D"]
+  Areas [label="{ÁREAS|PK Id\lNombre (UQ)\lActivo\l}"]
+  Usuarios [label="{USUARIOS|PK Id\lCorreo (UQ), Nombre\lClaveHash, Rol, Activo\l}"]
+  Talleres [label="{TALLERES|PK Id, FK AreaId\lTítulo, Descripción, Especialista\lInicioUtc, DuracionMin, Precio\lCupoTotal, CupoDisponible, Activo\l}"]
+  Carrito [label="{CARRITO|PK/FK UsuarioId\lPK/FK TallerId\lFechaUtc\l}"]
+  Ordenes [label="{ORDENES|PK Id, FK UsuarioId\lFechaUtc, Total\lEstado, MetodoPago\l}"]
+  Detalles [label="{ORDENDETALLES|PK Id\lFK OrdenId + UsuarioId\lFK TallerId, Titulo, Precio\lActiva, Asistencia\l}"]
+  {rank=same; Areas; Usuarios}
+  {rank=same; Talleres; Ordenes}
+  Areas -> Talleres [taillabel="1",headlabel="N"]
+  Usuarios -> Ordenes [taillabel="1",headlabel="N"]
+  Usuarios -> Carrito [taillabel="1",headlabel="N"]
+  Talleres -> Carrito [taillabel="1",headlabel="N"]
+  Talleres -> Detalles [taillabel="1",headlabel="N"]
+  Ordenes -> Detalles [taillabel="1",headlabel="N",label="FK compuesta"]
+  {rank=same; Carrito; Detalles}
+}

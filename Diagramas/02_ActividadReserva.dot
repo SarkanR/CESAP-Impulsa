@@ -1,0 +1,22 @@
+digraph Actividad {
+  graph [rankdir=TB, bgcolor="white", pad=0.12, nodesep=0.40, ranksep=0.35, fontname="Arial"]
+  node [shape=box, style="rounded,filled", fillcolor="#E8F3EF", color="#087F72", fontname="Arial", fontsize=11, fontcolor="#142B3D", margin="0.14,0.09"]
+  edge [fontname="Arial", fontsize=10, color="#567477", arrowsize=0.75]
+  inicio [shape=circle,label="",width=0.16,fillcolor="#142B3D",color="#142B3D"]
+  elegir [label="Seleccionar talleres\n(API carrito)"]
+  confirmar [label="Confirmar reserva\nusp_Orden_Confirmar"]
+  bloquear [label="Iniciar transacción\nBloquear usuario y talleres"]
+  valida [shape=diamond, fillcolor="#FFF0DA",color="#C88928",label="¿Cupos, estados,\nduplicados y horarios\nválidos?"]
+  registrar [label="Crear orden y detalles\nRestar cupos / vaciar carrito"]
+  commit [label="COMMIT\nEnviar aviso SignalR"]
+  rechazo [fillcolor="#FBECE9",color="#B9574F",label="ROLLBACK\nHTTP 409\nCarrito conservado"]
+  comprobante [label="Mostrar confirmación\nMi ruta"]
+  fin [shape=doublecircle,label="",width=0.18,fillcolor="#142B3D",color="#142B3D"]
+  inicio -> elegir -> confirmar -> bloquear -> valida
+  valida -> registrar [label="Sí"]
+  valida -> rechazo [label="No"]
+  registrar -> commit [label="Correcto"]
+  registrar -> rechazo [label="Error"]
+  commit -> comprobante -> fin
+  rechazo -> elegir [label="Corregir selección", constraint=false]
+}

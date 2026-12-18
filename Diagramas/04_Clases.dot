@@ -1,0 +1,25 @@
+digraph Clases {
+  graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.35, ranksep=0.45]
+  node [shape=record, fontname="Arial", fontsize=10, color="#356B70", style=filled, fillcolor="#F4F8F6",fontcolor="#142B3D"]
+  edge [fontname="Arial", fontsize=9, color="#668588", arrowsize=0.7]
+  cuenta [label="{CuentaController|Login(), Salir()}"]
+  cat [label="{CatalogoController / TalleresApiController|Index(), Listar(), Obtener()}"]
+  carrito [label="{CarritoApiController / ReservasApiController|Agregar(), Confirmar(), Cancelar()}"]
+  rep [label="{IUsuarioRepositorio|ObtenerAsync()}"]
+  tret [label="{ITallerRepositorio|ListarTalleres(), GuardarTaller()}"]
+  rret [label="{IReservaRepositorio|ListarCarrito(), Confirmar(), Reporte()}"]
+  userr [label="{UsuarioRepositorio|Usuario}"]
+  trepo [label="{TallerRepositorio|Area, Taller}"]
+  rrepo [label="{ReservaRepositorio|Reserva, DetalleReserva, ReporteViewModel}"]
+  cn [label="{ConexionBD|AbrirAsync(), Procedimiento()}"]
+  hub [label="{AvisosCupos|Publicar()}"]
+  cupos [label="{CuposHub|CuposActualizados}"]
+  {rank=same; cuenta;cat;carrito}
+  {rank=same; rep;tret;rret;hub}
+  {rank=same; userr;trepo;rrepo;cupos}
+  cuenta->rep;cat->tret;carrito->rret;carrito->hub
+  rep->userr [style=dashed,arrowhead=onormal,dir=back]
+  tret->trepo [style=dashed,arrowhead=onormal,dir=back]
+  rret->rrepo [style=dashed,arrowhead=onormal,dir=back]
+  userr->cn;trepo->cn;rrepo->cn;hub->cupos
+}

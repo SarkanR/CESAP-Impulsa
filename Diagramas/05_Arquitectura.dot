@@ -1,0 +1,24 @@
+digraph Arquitectura {
+  graph [rankdir=TB, bgcolor="white",pad=0.16,nodesep=0.4,ranksep=0.45,fontname="Arial"]
+  node [shape=box,style="rounded,filled",fillcolor="#F1F7F4",color="#087F72",fontname="Arial",fontsize=11,fontcolor="#142B3D",margin="0.15,0.1"]
+  edge [fontname="Arial",fontsize=9,color="#4C7173",arrowsize=0.7]
+  navegador [label="Navegador\nAlumno / Administrador"]
+  grpc [label="Cliente gRPC\nconsulta de cupos"]
+  subgraph cluster_app {
+    label="CesapImpulsa.csproj  /  ASP.NET Core .NET 8";color="#087F72";style=rounded
+    mvc [label="MVC + Razor\nBootstrap y JavaScript"]
+    api [label="Controladores REST\nJSON + perfiles"]
+    servicio [label="CuposGrpcService\ngRPC"]
+    hub [label="CuposHub\nSignalR"]
+    repos [label="Repositorios ADO.NET\nConexión por configuración",fillcolor="#E2F1ED"]
+    {rank=same; mvc;api;servicio;hub}
+    mvc->repos;api->repos;servicio->repos;api->hub
+  }
+  bd [shape=cylinder,label="BDCESAPIMPULSA\nSQL Server / Azure SQL",fillcolor="#DCEDE8"]
+  {rank=same; navegador; grpc}
+  navegador -> mvc [label="HTTP"]
+  navegador -> api [label="AJAX"]
+  grpc -> servicio [label="HTTP/2"]
+  hub -> navegador [label="Aviso de cupos",constraint=false]
+  repos -> bd [label="Procedimientos"]
+}
