@@ -1,0 +1,58 @@
+[
+  {
+    "codigo": "UI01",
+    "prueba": "Inicio de sesión y catálogo MVC",
+    "resultado": "Aprobada",
+    "detalle": "Ingreso y ocho talleres disponibles con conexión SignalR.",
+    "ms": 3808
+  },
+  {
+    "codigo": "UI02",
+    "prueba": "Selección de área académica",
+    "resultado": "Aprobada",
+    "detalle": "Filtro refuerza el catálogo mediante AJAX/JSON.",
+    "ms": 1757
+  },
+  {
+    "codigo": "UI03",
+    "prueba": "Flujo de compra desde el navegador",
+    "resultado": "Aprobada",
+    "detalle": "Orden de dos talleres por S/ 74.00 y ruta con asistencia histórica.",
+    "ms": 5634
+  },
+  {
+    "codigo": "UI04",
+    "prueba": "Actualización de cupos mediante SignalR",
+    "resultado": "Aprobada",
+    "detalle": "Segundo usuario actualizó 11 a 10 cupos sin recargar.",
+    "ms": 1667
+  },
+  {
+    "codigo": "UI05",
+    "prueba": "Reportes, filtro y paginación",
+    "resultado": "Aprobada",
+    "detalle": "11 filas, seis en primera página y tres confirmadas de Educación.",
+    "ms": 7093
+  },
+  {
+    "codigo": "UI06",
+    "prueba": "Mantenimiento y conexión a SQL Server",
+    "resultado": "Aprobada",
+    "detalle": "Alta, edición y baja de talleres/áreas por AJAX, conexión a datos confirmada.",
+    "ms": 7784
+  },
+  {
+    "codigo": "UI07",
+    "prueba": "Diseño adaptable en móvil",
+    "resultado": "Aprobada",
+    "detalle": "Catálogo de 390 px sin desplazamiento horizontal y menú adaptable.",
+    "ms": 1888
+  },
+  {
+    "codigo": "UI08",
+    "prueba": "Cancelación y notificación en vivo",
+    "resultado": "Aprobada",
+    "detalle": "Cancelación desde la interfaz y restauración en la otra sesión.",
+    "ms": 1741
+  }
+]

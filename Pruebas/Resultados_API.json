@@ -1,0 +1,93 @@
+[
+  {
+    "codigo": "P01",
+    "prueba": "Autenticación y acceso anónimo",
+    "resultado": "Aprobada",
+    "detalle": "API 401, vista redirigida y contraseña inválida rechazada.",
+    "ms": 221
+  },
+  {
+    "codigo": "P02",
+    "prueba": "Autorización de perfiles y antifalsificación",
+    "resultado": "Aprobada",
+    "detalle": "Perfiles Alumno/Administrador, HTTP 403 y CSRF HTTP 400.",
+    "ms": 234
+  },
+  {
+    "codigo": "P03",
+    "prueba": "Web API de catálogo y filtros",
+    "resultado": "Aprobada",
+    "detalle": "8 talleres próximos, filtro de Educación, búsqueda y detalle válidos.",
+    "ms": 22
+  },
+  {
+    "codigo": "P04",
+    "prueba": "Mantenimiento de áreas mediante procedimientos",
+    "resultado": "Aprobada",
+    "detalle": "Alta, modificación, consulta y nombre duplicado rechazado.",
+    "ms": 14
+  },
+  {
+    "codigo": "P05",
+    "prueba": "Mantenimiento de talleres y validación",
+    "resultado": "Aprobada",
+    "detalle": "Cuatro talleres creados, precio editado y aforo inválido rechazado.",
+    "ms": 44
+  },
+  {
+    "codigo": "P06",
+    "prueba": "Carrito AJAX/JSON y cálculo de importe",
+    "resultado": "Aprobada",
+    "detalle": "Selección idempotente, eliminación y suma S/ 66.50.",
+    "ms": 30
+  },
+  {
+    "codigo": "P07",
+    "prueba": "Transacción de registro de una orden",
+    "resultado": "Aprobada",
+    "detalle": "IMP-00005, dos cupos asignados, total calculado por SQL y carrito vacío.",
+    "ms": 54
+  },
+  {
+    "codigo": "P08",
+    "prueba": "Propiedad de una orden y cancelación",
+    "resultado": "Aprobada",
+    "detalle": "Orden ajena rechazada, cancelación única y cupos restaurados.",
+    "ms": 26
+  },
+  {
+    "codigo": "P09",
+    "prueba": "Prevención de horarios cruzados y reversión",
+    "resultado": "Aprobada",
+    "detalle": "HTTP 409, carrito conservado y aforo intacto.",
+    "ms": 22
+  },
+  {
+    "codigo": "P10",
+    "prueba": "Último cupo concurrente y compra atómica",
+    "resultado": "Aprobada",
+    "detalle": "Solicitudes simultáneas: 200 y 409; compra mixta revertida sin consumir el otro cupo.",
+    "ms": 49
+  },
+  {
+    "codigo": "P11",
+    "prueba": "Reporte filtrado y paginado",
+    "resultado": "Aprobada",
+    "detalle": "12 registros, 6 por página; filtro por estado y área, fechas inválidas rechazadas.",
+    "ms": 28
+  },
+  {
+    "codigo": "P12",
+    "prueba": "Registro de asistencia y trazabilidad",
+    "resultado": "Aprobada",
+    "detalle": "Asistencia histórica válida; asistencia sobre detalle cancelado rechazada.",
+    "ms": 12
+  },
+  {
+    "codigo": "P13",
+    "prueba": "Baja lógica y consistencia del catálogo",
+    "resultado": "Aprobada",
+    "detalle": "Talleres de prueba y área desactivados conservando el historial.",
+    "ms": 12
+  }
+]

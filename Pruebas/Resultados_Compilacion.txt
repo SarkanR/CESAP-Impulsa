@@ -1,0 +1,12 @@
+Compilación (.NET 8.0.428)
+CesapImpulsa -> CesapImpulsa/bin/Debug/net8.0/CesapImpulsa.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.49
+
+Publicación Release
+CesapImpulsa -> CesapImpulsa/bin/Release/net8.0/CesapImpulsa.dll
+CesapImpulsa -> carpeta de publicación local/

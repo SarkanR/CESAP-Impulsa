@@ -1,0 +1,19 @@
+PruebasIntegridad.sql
+{"Prueba":"BD-01","Verificacion":"Aforo coincide con las reservas activas","Resultado":"Aprobada"}
+{"Prueba":"BD-02","Verificacion":"Total de cada orden igual a la suma de detalles","Resultado":"Aprobada"}
+{"Prueba":"BD-03","Verificacion":"Una reserva activa por alumno y taller","Resultado":"Aprobada"}
+{"Prueba":"BD-04","Verificacion":"Estados de orden, detalle y asistencia consistentes","Resultado":"Aprobada"}
+{"Prueba":"BD-05","Verificacion":"Agenda sin horarios superpuestos","Resultado":"Aprobada"}
+{"Id":1,"Titulo":"Excel para gesti\u00F3n de indicadores","CupoTotal":12,"CupoDisponible":11,"ReservasActivas":1}
+{"Id":2,"Titulo":"R\u00FAbricas por competencias","CupoTotal":12,"CupoDisponible":11,"ReservasActivas":1}
+{"Id":3,"Titulo":"Entrevista y escucha activa","CupoTotal":10,"CupoDisponible":9,"ReservasActivas":1}
+{"Id":4,"Titulo":"Cl\u00EDnica de redacci\u00F3n jur\u00EDdica","CupoTotal":15,"CupoDisponible":14,"ReservasActivas":1}
+{"Id":5,"Titulo":"Lectura cr\u00EDtica de casos","CupoTotal":8,"CupoDisponible":7,"ReservasActivas":1}
+{"Id":6,"Titulo":"Power BI para servicios","CupoTotal":10,"CupoDisponible":9,"ReservasActivas":1}
+{"Id":7,"Titulo":"Evaluaci\u00F3n formativa digital","CupoTotal":1,"CupoDisponible":1,"ReservasActivas":0}
+{"Id":8,"Titulo":"Comunicaci\u00F3n emp\u00E1tica","CupoTotal":6,"CupoDisponible":5,"ReservasActivas":1}
+{"Id":9,"Titulo":"Clase demostrativa y retroalimentaci\u00F3n","CupoTotal":10,"CupoDisponible":9,"ReservasActivas":1}
+{"Id":10,"Titulo":"Prueba A 4919540595","CupoTotal":3,"CupoDisponible":3,"ReservasActivas":0}
+{"Id":11,"Titulo":"Prueba B 4919540595","CupoTotal":2,"CupoDisponible":2,"ReservasActivas":0}
+{"Id":12,"Titulo":"Prueba cruce 4919540595","CupoTotal":2,"CupoDisponible":2,"ReservasActivas":0}
+{"Id":13,"Titulo":"Prueba \u00FAltimo cupo 4919540595","CupoTotal":1,"CupoDisponible":1,"ReservasActivas":0}

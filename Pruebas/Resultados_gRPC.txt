@@ -1,0 +1,2 @@
+gRPC aprobado: Excel para gestión de indicadores | 11/12 cupos
+gRPC aprobado: identificador inválido rechazado.
