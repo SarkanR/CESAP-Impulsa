@@ -1,0 +1,50 @@
+@model List<Area>
+@{
+    ViewData["Title"] = "Áreas académicas";
+}
+<div class="cabecera-pagina">
+    <div><p class="etiqueta-superior">ADMINISTRACIÓN</p><h1>Áreas académicas</h1><p>Administra las categorías del catálogo de microtalleres.</p></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="panel">
+            <h2 class="subtitulo" id="titulo-area">Registrar área</h2>
+            <form id="form-area">
+                <input type="hidden" name="id" value="0" />
+                <label for="nombre-area" class="form-label">Nombre</label>
+                <input id="nombre-area" name="nombre" class="form-control" minlength="2" maxlength="60" required />
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-outline-secondary" id="limpiar-area">Limpiar</button>
+                </div>
+                <p class="text-danger small mt-3 mb-0" id="error-area" role="alert"></p>
+            </form>
+        </section>
+    </div>
+    <div class="col-lg-8">
+        <section class="panel panel-tabla">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr><th>Código</th><th>Área</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+                    <tbody>
+                    @foreach (var area in Model)
+                    {
+                        <tr data-area-id="@area.Id">
+                            <td>@area.Id</td><td>@area.Nombre</td>
+                            <td><span class="estado @(area.Activo ? "estado-ok" : "estado-neutro")">@(area.Activo ? "Activa" : "Inactiva")</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary editar-area" data-id="@area.Id" data-nombre="@area.Nombre">Editar</button>
+                                @if (area.Activo)
+                                {
+                                    <button class="btn btn-sm btn-outline-danger desactivar-area" data-id="@area.Id">Desactivar</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+@section Scripts { <script src="~/js/areas.js" asp-append-version="true"></script> }
