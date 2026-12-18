@@ -1,0 +1,90 @@
+@model ReporteViewModel
+@{
+    ViewData["Title"] = "Reservas y reportes";
+    var desde = Model.Filtro.Desde?.ToString("yyyy-MM-dd");
+    var hasta = Model.Filtro.Hasta?.ToString("yyyy-MM-dd");
+}
+<div class="cabecera-pagina">
+    <div><p class="etiqueta-superior">ADMINISTRACIÓN</p><h1>Reservas y reportes</h1><p>Consulta la demanda y registra la asistencia de los participantes.</p></div>
+</div>
+<form method="get" class="panel filtros mb-4" id="filtro-reporte">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row g-3 align-items-end">
+        <div class="col-md-2"><label for="desde" class="form-label">Desde</label><input id="desde" name="desde" class="form-control" type="date" value="@desde" /></div>
+        <div class="col-md-2"><label for="hasta" class="form-label">Hasta</label><input id="hasta" name="hasta" class="form-control" type="date" value="@hasta" /></div>
+        <div class="col-md-3"><label for="reporte-area" class="form-label">Área</label>
+            <select id="reporte-area" name="areaId" class="form-select">
+                <option value="">Todas</option>
+                @foreach (var area in Model.Areas)
+                {
+                    <option value="@area.Id" selected="@(Model.Filtro.AreaId == area.Id)">@area.Nombre</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3"><label for="reporte-estado" class="form-label">Estado</label>
+            <select id="reporte-estado" name="estado" class="form-select">
+                <option value="">Todos</option>
+                <option value="Confirmada" selected="@(Model.Filtro.Estado == "Confirmada")">Confirmada</option>
+                <option value="Cancelada" selected="@(Model.Filtro.Estado == "Cancelada")">Cancelada</option>
+            </select>
+        </div>
+        <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Filtrar</button></div>
+    </div>
+</form>
+<div class="metricas mb-4">
+    <div><span>Cupos confirmados</span><strong>@Model.CuposConfirmados</strong></div>
+    <div><span>Importe simulado</span><strong>S/ @Model.ImporteConfirmado.ToString("N2")</strong></div>
+    <div><span>Asistencias</span><strong>@Model.Asistencias</strong></div>
+</div>
+<section class="panel panel-tabla">
+    <div class="tabla-encabezado"><h2 class="subtitulo mb-0">Detalle de reservas</h2><span id="total-registros">@Model.TotalRegistros registros</span></div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Orden / fecha</th><th>Participante</th><th>Taller / área</th><th>Importe</th><th>Estado</th><th>Asistencia</th></tr></thead>
+            <tbody>
+            @foreach (var fila in Model.Filas)
+            {
+                <tr data-detalle-id="@fila.DetalleId">
+                    <td><strong>@fila.Codigo</strong><small class="d-block text-secondary">@fila.FechaLima.ToString("dd/MM/yyyy")</small></td>
+                    <td>@fila.Alumno</td>
+                    <td>@fila.Titulo<small class="d-block text-secondary">@fila.Area</small></td>
+                    <td class="text-nowrap">S/ @fila.Precio.ToString("N2")</td>
+                    <td><span class="estado @(fila.Estado == "Confirmada" ? "estado-ok" : "estado-cancelado")">@fila.Estado</span></td>
+                    <td>
+                        @if (fila.Asistencia)
+                        {
+                            <span class="estado estado-ok">Asistió</span>
+                        }
+                        else if (fila.Estado == "Confirmada" && fila.InicioUtc <= DateTime.UtcNow)
+                        {
+                            <button class="btn btn-sm btn-outline-primary marcar-asistencia" data-id="@fila.DetalleId">Marcar</button>
+                        }
+                        else
+                        {
+                            <span class="text-secondary">@(fila.Estado == "Cancelada" ? "Cancelada" : "Pendiente")</span>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Filas.Count == 0)
+            {
+                <tr><td colspan="6" class="text-secondary text-center py-4">No hay resultados para los filtros seleccionados.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="paginacion">
+        <span id="pagina-actual">Página @Model.Pagina de @Model.TotalPaginas</span>
+        <nav aria-label="Paginación de resultados" class="d-flex gap-2">
+            @if (Model.Pagina > 1)
+            {
+                <a class="btn btn-sm btn-outline-primary" asp-route-pagina="@(Model.Pagina - 1)" asp-route-desde="@desde" asp-route-hasta="@hasta" asp-route-areaId="@Model.Filtro.AreaId" asp-route-estado="@Model.Filtro.Estado">Anterior</a>
+            }
+            @if (Model.Pagina < Model.TotalPaginas)
+            {
+                <a class="btn btn-sm btn-outline-primary" asp-route-pagina="@(Model.Pagina + 1)" asp-route-desde="@desde" asp-route-hasta="@hasta" asp-route-areaId="@Model.Filtro.AreaId" asp-route-estado="@Model.Filtro.Estado">Siguiente</a>
+            }
+        </nav>
+    </div>
+</section>
+@section Scripts { <script src="~/js/reportes.js" asp-append-version="true"></script> }
